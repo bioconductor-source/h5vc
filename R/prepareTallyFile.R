@@ -28,10 +28,10 @@ resizeCohort <- function( filename, study, chrom, newNumberOfSamples, dimmap = .
       s <- H5Dget_space(d)
       currentDim <- H5Sget_simple_extent_dims(s)$size
       currentSamples <- currentDim[dimmap[[dataset]]]
-      if( currentSamples > newSamples & !force ){
+      if( currentSamples > newNumberOfSamples & !force ){
         stop("Trying to reduce the size of the cohort, this will most likely result in data loss. If you are sure about this, re-run resizeCohort with the force=TRUE parameter.")
       }
-      currentDim[dimmap[[dataset]]] <- newSamples
+      currentDim[dimmap[[dataset]]] <- newNumberOfSamples
       H5Dset_extent(d, currentDim)
       H5Sclose(s)
       H5Dclose(d)

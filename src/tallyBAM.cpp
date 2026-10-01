@@ -6,7 +6,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <string>
-#include <iostream>
 #include <samtools-1.7-compat.h>
 #include <map>
 #define R_NO_REMAP
@@ -37,55 +36,6 @@ static int fetch_func(const bam1_t *b, void *data)
 {
   bam_plbuf_t *buf = (bam_plbuf_t*)data;
   bam_plbuf_push(b, buf);
-  return 0;
-}
-
-static int pileup_func_old(uint32_t tid, hts_pos_t pos, int n, const bam_pileup1_t *pl, void *data)
-{
-  nttable_t *nttable = (nttable_t*)data;
-  int i, s;
-  int len = nttable->end - nttable->beg;
-  if ((int)pos >= nttable->beg && (int)pos < nttable->end){
-    int* counts = nttable->counts; // pointing to the beginning of the array
-    for (i=0; i<n; i++){
-      const bam_pileup1_t *p = pl + i;
-      s = bam1_strand(p->b);
-      std::cout << "pos: " << pos << " IsDel?" << p->is_del << " InDel:" << p->indel << std::endl;
-      if(!(p->is_del)){
-        char c;
-        if (p->indel == 0 && bam1_qual(p->b)[p->qpos] > nttable->q) {
-          c = char(bam_nt16_rev_table[bam1_seqi(bam1_seq(p->b), p->qpos)]);
-        }else if(p->indel < 0){
-          c = '-';
-        }else if(p->indel > 0){
-          c = '+';
-        }
-        basic_string<char> str;
-        str += c;
-        std::cout << "Counting: " << str << std::endl;
-        if( bam1_qual(p->b)[p->qpos] > nttable->q){
-          if (((bam1_core_t)p->b->core).l_qseq - p->qpos < nttable->head_clip){
-            str += "e";
-          }else if (p->qpos < nttable->head_clip) {
-            str += "b";
-          }
-          if(c != '-'){
-            counts[ ((int)pos - nttable->beg) * 2 * N + (s * N) + nttable->nt_idx[str] ]++;
-          }else{
-            //Rprintf("Deletion of length: %i\n", p->indel);
-            for(int j = p->indel; j < 0; ++j){
-              //Rprintf("Position: %i, j is %i\n", (int)pos - nttable->beg - j, j);
-              if(nttable->end > (int)pos - nttable->beg - j){
-                //Rprintf("Counting at: %i, j is %i\n", ((int)pos - nttable->beg - j), j);
-                counts[ ((int)pos - nttable->beg - j) * 2 * N + (s * N) + nttable->nt_idx[str] ]++;
-              }
-            }
-          }
-        }
-      }
-    }
-    nttable->i++;
-  }
   return 0;
 }
 

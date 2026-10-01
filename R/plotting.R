@@ -140,7 +140,7 @@ plotMutationSpectrum <- function( ms, plotCounts = TRUE ){
       )
   }else{
     plot_df <- table(ms[,c("MutationType","MutationContext","Sample")])
-    for( sample in unique( tmp$Sample ) ){
+    for( sample in unique( ms$Sample ) ){
       plot_df[,,sample] <- plot_df[,,sample] / sum( plot_df[,,sample] ) * 100
     }
     plot_df <- melt(plot_df)

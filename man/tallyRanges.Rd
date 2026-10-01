@@ -12,7 +12,7 @@ Functions for tallying bam files in genomic intervals provided as \code{GRanges}
 \usage{
 tallyRanges(bamfiles, ranges, reference, q = 25, ncycles = 10, max.depth = 1e+06)
 tallyRangesToFile(tallyFile, study, bamfiles, ranges, reference, samples = NULL, q = 25, ncycles = 0, max.depth=1e6)
-tallyRangesBatch(tallyFile, study, bamfiles, ranges, reference, q = 25, ncycles = 10, max.depth=1e6, regID = "Tally", res = list("ncpus" = 2, "memory" = 24000, "queue"="research-rh6"), written = c(), wrfile = "written.jobs.RDa", waitTime = Inf)
+tallyRangesBatch(tallyFile, study, bamfiles, ranges, reference, q = 25, ncycles = 10, max.depth=1e6, regID = "Tally", res = list("ncpus" = 2, "memory" = 24000, "queue"="research-rh6"), written = c(), wrfile = "written.jobs.RDa", waitTime = Inf, verbose = FALSE)
 }
 \arguments{
   \item{bamfiles}{
@@ -56,6 +56,9 @@ A GRanges object describing the ranges that tallies shalle be generated in, e.g.
   }
   \item{waitTime}{
   How long shall the function wait on cluster jobst to finish, before giving up. Default is wait forever.
+  }
+  \item{verbose}{
+  Boolean flag; if \code{TRUE}, progress is printed while job results are written to the tally file.
   }
 }
 \details{

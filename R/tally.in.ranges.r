@@ -41,7 +41,7 @@ tallyRangesBatch <- function(
   q = 25, ncycles = 10, max.depth=1e6,
   regID = "Tally",
   res = list("ncpus" = 2, "memory" = 24000, "queue"="research-rh6"),
-  written = c(), wrfile = "written.jobs.RDa", waitTime = Inf
+  written = c(), wrfile = "written.jobs.RDa", waitTime = Inf, verbose = FALSE
   ) {
 	stopifnot(class(ranges) == "GRanges")
   strand(ranges) <- "*"
@@ -49,7 +49,7 @@ tallyRangesBatch <- function(
   if(!file.exists(tallyFile)){
     print("Preparing tally file since it does not exist.")
     lapply( unique(seqnames(ranges)), function(chrom) {
-      prepareTallyFile(tallyFile, study, chrom, seqlengths(reference)[chrom], length(bamFiles))
+      prepareTallyFile(tallyFile, study, chrom, seqlengths(reference)[chrom], length(bamfiles))
     })
   }
   # require(BatchJobs)

@@ -27,7 +27,7 @@ resizeCohort( filename, study, chrom, newNumberOfSamples, dimmap = .sampleDimMap
 }
 \details{
   \code{prepareTallyFile} prepares (and creates if neccessary) an HDF5 file for storing the datasets that are associated with a tally. It creates the required groups and datasets (filled with 0's).
-  \code{resizeCohort}{Resizes the datasets to a new number of samples, this is limited by the value of \code{maxsamples} that was provided in the initial call to \code{prepareTallyFile}}
+  \code{resizeCohort} resizes the datasets to a new number of samples, this is limited by the value of \code{maxsamples} that was provided in the initial call to \code{prepareTallyFile}.
   }
 \value{
   Returns \code{TRUE} on success}
