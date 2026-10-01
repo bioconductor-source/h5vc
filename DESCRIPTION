@@ -7,7 +7,7 @@ Maintainer: Paul Theodor Pyl <paul.theodor.pyl@gmail.com>
 Description: This package contains functions to interact with tally data from NGS experiments that is stored in HDF5 files.
 License: GPL (>= 3)
 VignetteBuilder: knitr
-Depends: R (>= 3.0.2), ggplot2
+Depends: R (>= 3.0.2), ggplot2 (>= 3.0.0)
 LinkingTo: Rhtslib (>= 1.99.1)
 Imports: rhdf5, reshape, stats, graphics, utils, S4Vectors, IRanges, Biostrings, Rsamtools (>= 2.13.1), methods, GenomicRanges, abind, BiocParallel, BatchJobs, h5vcData, GenomeInfoDb
 Suggests: knitr, locfit, BSgenome.Hsapiens.UCSC.hg19, BSgenome.Hsapiens.NCBI.GRCh38, RUnit, BiocGenerics, rmarkdown

@@ -53,7 +53,7 @@ Paul Pyl
   library(h5vc)
   # We make a copy of the file to tmp here, this is only needed if we want to keep the original intact.
   tallyFile <- tempfile()
-  stopifnot(file.copy(system.file( "extdata", "example.tally.hfs5", package = "h5vcData" ), tallyFile))
+  stopifnot(file.copy(system.file( "extdata", "example.tally.hfs5", package = "h5vcData" ), tallyFile, copy.mode = FALSE))
   sampleData <- getSampleData( tallyFile, "/ExampleStudy/16" )
   sampleData
   # modify  the sample data

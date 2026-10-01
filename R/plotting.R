@@ -85,9 +85,9 @@ mismatchPlot <- function( data, sampledata, samples=sampledata$Sample, windowsiz
     plotList <- .processDataForMismatchPlot(data, sampledata, samples, range, position = position, windowsize = windowsize, plotReference = plotReference, refHeight = refHeight, tickSpacing = tickSpacing) 
   }  
   mmp <- ggplot( plotList$Coverage ) +
-    geom_rect( data = plotList$Coverage, aes_string( xmin = 'Position', xmax = 'Position + 1', ymax = 'Coverage', ymin = '0' ), fill = "#C5C5C5" ) +
-    geom_rect( data = plotList$Counts, aes_string( xmin = 'Position', xmax = 'Position + 1', ymin = 'Bottom', ymax = 'Count', fill = 'Base' ) ) +
-    geom_rect( data = plotList$Deletions, aes_string( xmin = 'Position', xmax = 'Position + 1', ymin = 'Coverage', ymax = 'Coverage + Deletions', fill = 'Type' ) ) +
+    geom_rect( data = plotList$Coverage, aes( xmin = .data$Position, xmax = .data$Position + 1, ymax = .data$Coverage, ymin = 0 ), fill = "#C5C5C5" ) +
+    geom_rect( data = plotList$Counts, aes( xmin = .data$Position, xmax = .data$Position + 1, ymin = .data$Bottom, ymax = .data$Count, fill = .data$Base ) ) +
+    geom_rect( data = plotList$Deletions, aes( xmin = .data$Position, xmax = .data$Position + 1, ymin = .data$Coverage, ymax = .data$Coverage + .data$Deletions, fill = .data$Type ) ) +
     scale_fill_manual( values = c("A" = "#15D515", "C" = "#D51515", "G" = "#1515D5", "T" = "#D5D515", "Del" = "purple", "A_lq"="#75D575", "C_lq"="#D57575", "G_lq"="#7575D5", "T_lq"="#D5D575") ) +
     geom_hline( aes( yintercept = 0 ), colour = "#555555" ) +
     scale_x_continuous(
@@ -98,7 +98,7 @@ mismatchPlot <- function( data, sampledata, samples=sampledata$Sample, windowsiz
     scale_y_continuous(breaks = seq(ceiling(min(plotList$Coverage$Coverage) / tickSpacing[2])*tickSpacing[2],floor(max(plotList$Coverage$Coverage)/tickSpacing[2])*tickSpacing[2],tickSpacing[2])) +
     ylab("Read Depth") + theme_bw() + theme(strip.background = element_rect(fill="white"), strip.text.y = element_text(angle = 0))
   if(printReference){
-    mmp <- mmp + geom_text( data = subset( plotList$Counts, Sample == "Ref"), aes_string(x = 'Position + 0.5', y = 'refHeight/2', label = 'Base'), family = "mono", position = position_dodge(0.9), size = printRefSize, hjust = 0.5)
+    mmp <- mmp + geom_text( data = subset( plotList$Counts, Sample == "Ref"), aes( x = .data$Position + 0.5, y = refHeight / 2, label = .data$Base ), family = "mono", position = position_dodge(0.9), size = printRefSize, hjust = 0.5)
   }
   if(!is.null(position)){
     mmp + geom_vline( aes( xintercept = c(position) ), colour = "#555555" ) + geom_vline( aes( xintercept = c(position + 1) ), colour = "#555555" )
@@ -117,7 +117,7 @@ geom_h5vc <- function( data, sampledata, samples=sampledata$Sample, windowsize, 
   dat$Sample = samples[ dat$Sample ]
   dat$Value[dat$Strand == 2] <- -dat$Value[dat$Strand == 2]
   dat$Position = dat$Position - windowsize - 1
-  ret = geom_rect( data = dat, aes_string( xmin = 'Position', xmax = 'Position + 1', ymax = 'Value', ymin = '0' ), ...)
+  ret = geom_rect( data = dat, aes( xmin = .data$Position, xmax = .data$Position + 1, ymax = .data$Value, ymin = 0 ), ...)
   return(ret)
 }
 
@@ -125,7 +125,7 @@ plotMutationSpectrum <- function( ms, plotCounts = TRUE ){
   ms$MutationContext <- paste( ms$Prefix, ms$Suffix, sep = "." )
   ms <- subset(ms, altAllele != "-")
   if( plotCounts ){
-    p <- ggplot( ms, aes_string( x = "MutationContext", fill = "MutationType") ) + 
+    p <- ggplot( ms, aes( x = .data$MutationContext, fill = .data$MutationType ) ) + 
       geom_bar(width = 0.5) + 
       facet_grid( Sample ~ MutationType ) +
       scale_y_discrete(name="Number of Events") +
@@ -145,7 +145,7 @@ plotMutationSpectrum <- function( ms, plotCounts = TRUE ){
     }
     plot_df <- melt(plot_df)
     colnames(plot_df)[4] <- "Percentage"
-    p <- ggplot( plot_df, aes_string( x = "MutationContext", fill = "MutationType", y = "Percentage") ) +
+    p <- ggplot( plot_df, aes( x = .data$MutationContext, fill = .data$MutationType, y = .data$Percentage ) ) +
       geom_bar(width = 0.5, stat = "identity") +
       facet_grid( Sample ~ MutationType ) +
       scale_y_discrete(name="Percentage of Mutations", seq(0,100, 25)) +

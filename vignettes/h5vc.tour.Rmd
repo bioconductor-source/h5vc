@@ -92,7 +92,9 @@ The first thing we do is set up the session by loading the *h5vc* and *rhdf5* pa
 suppressPackageStartupMessages(library(h5vc))
 suppressPackageStartupMessages(library(rhdf5))
 
-tallyFile <- system.file( "extdata", "example.tally.hfs5", package = "h5vcData" )
+tallyFile <- file.path( tempdir(), "example.tally.hfs5" )
+# work on a copy, since we will modify the sample data stored in the file below
+invisible(file.copy( system.file( "extdata", "example.tally.hfs5", package = "h5vcData" ), tallyFile, overwrite = TRUE, copy.mode = FALSE ))
 ```
 
 We can inspect the data contained in this file with the `h5ls` function provided by *rhdf5*.
