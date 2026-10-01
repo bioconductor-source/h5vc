@@ -229,13 +229,18 @@ Ranges interface
 
 The `h5dapply` function can also be used with an `IRanges` object that defines the blocks to apply a function to. This can be helpful in cases where simple binning is insufficient, e.g. when we want to get data from a set of SNVs and their immediate environment, do a calculation on a set of overlapping bins or investigate specific regions of interest, e.g. annotated exons.
 
-An example of how to fetch exon annotations from BioMart and calculate coverages on those exons is given here.
-```{r}
-suppressPackageStartupMessages(require(IRanges))
-suppressPackageStartupMessages(require(biomaRt))
+An example of how to use exon annotations to calculate coverages on those exons is given here. The exons were originally fetched from Ensembl BioMart with the following code:
+```{r, eval=FALSE}
+library(biomaRt)
 mart <- useDataset(dataset = "hsapiens_gene_ensembl", mart = useMart("ENSEMBL_MART_ENSEMBL"))
 exons <- getBM(attributes = c("ensembl_exon_id", "exon_chrom_start", "exon_chrom_end"), filters = c("chromosome_name"), values = c("16"), mart)
 exons <- subset(exons, exon_chrom_start > 29e6 & exon_chrom_end < 30e6)
+```
+
+Ensembl release 116 (June 2026) is the last release to include BioMart, so a snapshot of the result (GRCh38, Ensembl 116) ships with *h5vc* and we load that instead:
+```{r}
+suppressPackageStartupMessages(require(IRanges))
+exons <- read.delim(system.file("extdata", "exons.chr16.29-30Mb.GRCh38.ensembl116.txt", package = "h5vc"), stringsAsFactors = FALSE)
 ranges <- IRanges(start = exons$exon_chrom_start, end = exons$exon_chrom_end)
 coverages <- h5dapply(
   filename = tallyFile,
