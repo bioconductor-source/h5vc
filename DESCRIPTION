@@ -1,7 +1,7 @@
 Package: h5vc
 Type: Package
 Title: Managing alignment tallies using a hdf5 backend
-Version: 2.47.1
+Version: 2.48.0
 Author: Paul Theodor Pyl
 Maintainer: Paul Theodor Pyl <paul.theodor.pyl@gmail.com>
 Description: This package contains functions to interact with tally data from NGS experiments that is stored in HDF5 files.
